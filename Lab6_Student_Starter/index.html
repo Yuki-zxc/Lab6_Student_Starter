@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <title>Simple Omelette Recipe</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="recipe-page">
+    <article class="recipe-card">
+      <img class="recipe-image" src="assets/images/image-omelette.jpeg" alt="Simple Omelette served on a plate">
+
+      <div class="recipe-content">
+        <h1>Simple Omelette Recipe</h1>
+        <p class="recipe-description">
+          An easy and quick dish, perfect for any meal. This classic omelette combines beaten eggs
+          cooked to perfection, optionally filled with your choice of cheese, vegetables, or meats.
+        </p>
+
+        <section class="prep-time" aria-labelledby="prep-time-title">
+          <h2 id="prep-time-title">Preparation time</h2>
+          <ul>
+            <li><strong>Total:</strong> Approximately 10 minutes</li>
+            <li><strong>Preparation:</strong> 5 minutes</li>
+            <li><strong>Cooking:</strong> 5 minutes</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="servings-title">
+          <h2 id="servings-title">Servings</h2>
+          <div class="servings-controls">
+            <button type="button" id="decrease-servings" aria-label="Decrease servings">−</button>
+            <output id="servings-count" aria-live="polite">1</output>
+            <button type="button" id="increase-servings" aria-label="Increase servings">+</button>
+            <label class="servings-input-label" for="servings-input">Custom (1–10):</label>
+            <input type="number" id="servings-input" min="1" max="10" step="1" value="1">
+            <button type="button" id="apply-servings">Apply</button>
+          </div>
+          <p id="servings-error" class="servings-error" role="alert"></p>
+          <p class="recipe-note">Base recipe is calculated for 1 serving.</p>
+        </section>
+
+        <hr>
+
+        <section aria-labelledby="ingredients-title">
+          <h2 id="ingredients-title">Ingredients</h2>
+          <ul class="ingredients-list">
+            <li class="ingredient" data-id="eggs">
+              <label>
+                <input type="checkbox" class="ingredient-check">
+                <span class="ingredient-text"><span class="ingredient-quantity">2-3</span> large eggs</span>
+              </label>
+            </li>
+            <li class="ingredient" data-id="salt">
+              <label>
+                <input type="checkbox" class="ingredient-check">
+                <span class="ingredient-text">Salt, to taste</span>
+              </label>
+            </li>
+            <li class="ingredient" data-id="pepper">
+              <label>
+                <input type="checkbox" class="ingredient-check">
+                <span class="ingredient-text">Pepper, to taste</span>
+              </label>
+            </li>
+            <li class="ingredient" data-id="fat">
+              <label>
+                <input type="checkbox" class="ingredient-check">
+                <span class="ingredient-text"><span class="ingredient-quantity">1</span> tablespoon of butter or oil</span>
+              </label>
+            </li>
+            <li class="ingredient" data-id="fillings">
+              <label>
+                <input type="checkbox" class="ingredient-check">
+                <span class="ingredient-text">Optional fillings: cheese, diced vegetables, cooked meats, herbs</span>
+              </label>
+            </li>
+          </ul>
+
+          <p id="ingredients-progress" class="ingredients-progress">Prepared 0 of 5</p>
+          <button type="button" id="reset-ingredients">Reset checks</button>
+
+          <section class="shopping-section" aria-labelledby="shopping-title">
+            <h2 id="shopping-title">Still to prepare</h2>
+            <p id="shopping-list"></p>
+          </section>
+        </section>
+
+        <section class="saved-state" aria-labelledby="saved-state-title">
+          <h2 id="saved-state-title">Saved state</h2>
+          <p>Servings and prepared ingredients can be restored on this browser.</p>
+          <button type="button" id="reset-saved-state">Reset saved state</button>
+          <p id="storage-status" class="storage-status" aria-live="polite"></p>
+        </section>
+
+        <section class="equipment-section" aria-labelledby="equipment-title">
+          <h2 id="equipment-title">Selected equipment</h2>
+          <ul class="equipment-list">
+            <li class="equipment-item">
+              <label>
+                <input type="checkbox" class="equipment-check" id="eq-skillet" data-equipment-id="skillet">
+                <span class="equipment-text">Non-stick skillet</span>
+              </label>
+            </li>
+            <li class="equipment-item">
+              <label>
+                <input type="checkbox" class="equipment-check" id="eq-whisk" data-equipment-id="whisk">
+                <span class="equipment-text">Whisk or fork</span>
+              </label>
+            </li>
+            <li class="equipment-item">
+              <label>
+                <input type="checkbox" class="equipment-check" id="eq-spatula" data-equipment-id="spatula">
+                <span class="equipment-text">Silicone spatula</span>
+              </label>
+            </li>
+          </ul>
+          <p id="equipment-status" class="equipment-status" aria-live="polite"></p>
+        </section>
+
+        <hr>
+
+        <section aria-labelledby="instructions-title">
+          <h2 id="instructions-title">Instructions</h2>
+          <ol class="instructions-list">
+            <li>
+              <strong>Beat the eggs:</strong> In a bowl, beat the eggs with a pinch of salt and pepper
+              until they are well mixed. You can add a tablespoon of water or milk for a fluffier texture.
+            </li>
+            <li>
+              <strong>Heat the pan:</strong> Place a non-stick frying pan over medium heat and add butter or oil.
+            </li>
+            <li>
+              <strong>Cook the omelette:</strong> Once the butter is melted and bubbling, pour in the eggs.
+              Tilt the pan to ensure the eggs evenly coat the surface.
+            </li>
+            <li>
+              <strong>Add fillings (optional):</strong> When the eggs begin to set at the edges but are still
+              slightly runny in the middle, sprinkle your chosen fillings over one half of the omelette.
+            </li>
+            <li>
+              <strong>Fold and serve:</strong> As the omelette continues to cook, carefully lift one edge
+              and fold it over the fillings. Let it cook for another minute, then slide it onto a plate.
+            </li>
+            <li>
+              <strong>Enjoy:</strong> Serve hot, with additional salt and pepper if needed.
+            </li>
+          </ol>
+        </section>
+
+        <hr>
+
+        <section class="nutrition-section" aria-labelledby="nutrition-title">
+          <h2 id="nutrition-title">Nutrition</h2>
+          <p>The table below shows nutritional values per serving without the additional fillings.</p>
+          <table class="nutrition-table">
+            <tbody>
+              <tr>
+                <th scope="row">Calories</th>
+                <td>277kcal</td>
+              </tr>
+              <tr>
+                <th scope="row">Carbs</th>
+                <td>0g</td>
+              </tr>
+              <tr>
+                <th scope="row">Protein</th>
+                <td>20g</td>
+              </tr>
+              <tr>
+                <th scope="row">Fat</th>
+                <td>22g</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="calories-total-box">
+            <h3 class="calories-total-title">Total calories for selected servings</h3>
+            <p id="total-calories" class="calories-total-value">277 kcal</p>
+            <p class="calories-total-note">Calculated from 277 kcal per serving.</p>
+          </div>
+        </section>
+
+        <section class="individual-note-section" aria-labelledby="individual-note-title">
+          <h2 id="individual-note-title">Personal recipe note</h2>
+          <div class="individual-note-controls">
+            <label class="individual-note-label" for="individual-note-input">Add a note for cooking:</label>
+            <textarea id="individual-note-input" class="individual-note-input" rows="3" placeholder="Write your note here..."></textarea>
+            <div class="individual-note-buttons">
+              <button type="button" id="individual-note-save" class="individual-btn-primary">Save note</button>
+              <button type="button" id="individual-note-clear">Clear note</button>
+            </div>
+          </div>
+          <p id="individual-note-status" class="individual-note-status" aria-live="polite"></p>
+          <div id="individual-note-box" class="individual-note-box is-hidden">
+            <strong class="individual-note-box-title">Saved note:</strong>
+            <p id="individual-note-output" class="individual-note-output"></p>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <script src="js/script.js"></script>
+  <script src="js/individual.js"></script>
+</body>
+</html>
